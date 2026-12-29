@@ -1,0 +1,55 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+    tags: ['v*']
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    name: Node ${{ matrix.node }}
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        node: [18, 20, 22]
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+      - name: Set up Node ${{ matrix.node }}
+        uses: actions/setup-node@v4
+        with:
+          node-version: ${{ matrix.node }}
+      - name: Run unit and integration tests
+        run: node --test tests/*.test.mjs
+      - name: Check version command
+        run: test "$(node src/index.mjs --version)" = "0.1.0"
+      - name: Clean example passes fail-on warn
+        run: node src/index.mjs audit examples/clean-character/card.md --log examples/clean-character/conversation-20.jsonl --responses examples/clean-character/leak-responses.jsonl --fail-on warn --no-color --quiet
+      - name: Drift example triggers fail-on warn and writes reports
+        run: |
+          set +e
+          node src/index.mjs audit examples/drift-sample/card.json --log examples/drift-sample/conversation-20.jsonl --log examples/drift-sample/conversation-50.jsonl --responses examples/drift-sample/leak-responses.jsonl --html report.html --json report.json --fail-on warn --no-color --quiet
+          code=$?
+          set -e
+          if [ "$code" -ne 1 ]; then echo "expected exit 1, got $code"; exit 1; fi
+          test -s report.html
+          test -s report.json
+          node -e "const fs=require('fs'); const r=JSON.parse(fs.readFileSync('report.json','utf8')); if(r.leak.summary.pass!==3||r.leak.summary.warn!==4||r.leak.summary.fail!==5) process.exit(1); if(r.conversations[0].drift.summary.firstDriftTurn!==16||r.conversations[1].drift.summary.peakScore!==91) process.exit(1); console.log('drift report ok');"
+      - name: Export probe sheet and response template
+        run: |
+          node src/index.mjs probes --sheet attack-sheet.md --template responses.jsonl --json probes.json
+          test "$(wc -l < responses.jsonl)" -eq 12
+          grep -q '## 01. ' attack-sheet.md
+      - name: Verify the HTML report is a single offline file
+        run: |
+          grep -q '<!doctype html>' report.html
+          ! grep -qiE '<script|<link|https?://' report.html
+          echo "offline html ok"
+          
