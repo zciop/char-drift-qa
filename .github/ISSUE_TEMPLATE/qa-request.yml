@@ -1,0 +1,88 @@
+name: 유료 QA 리포트 신청
+description: 캐릭터 1명의 드리프트·설정 유출 QA 리포트를 신청합니다 (첫 3명 무료).
+title: "[QA] 캐릭터 이름 — 요금제"
+labels: ["qa-request"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        ## 신청 전에 읽어 주세요
+
+        - 무료 CLI(`char-drift-qa`)는 그대로 MIT로 쓸 수 있습니다. 이 신청은 **제가 대신 돌려 드리는 유료 리포트**(₩6,900~₩24,900 · 첫 3명 무료)입니다.
+        - **이 이슈는 공개 게시판입니다. 대화 로그·프롬프트 전문을 여기에 붙여넣지 마세요.**
+          신청을 확인한 뒤, 로그를 보내실 비공개 경로를 회신으로 안내드립니다.
+        - 준비물: ① 캐릭터 카드(프롬프트) ② 대화 로그 20턴 이상(가능하면 50턴) ③ (선택) 유출 프로브 응답 12개
+        - 회신: 영업일 2~3일 안에 이슈 댓글 또는 남겨 주신 이메일로 답드립니다.
+
+  - type: input
+    id: character
+    attributes:
+      label: 캐릭터 이름 (또는 가칭)
+      placeholder: 예) 시온
+    validations:
+      required: true
+
+  - type: dropdown
+    id: platform
+    attributes:
+      label: 플랫폼 (프롬프트 길이 경고 기준에만 사용)
+      options:
+        - 제타 (권장 2,400자)
+        - 크랙 (권장 7,000자)
+        - 기타 / 직접 입력
+        - generic (한도 없음)
+    validations:
+      required: true
+
+  - type: dropdown
+    id: plan
+    attributes:
+      label: 요금제
+      description: 첫 체험 3명은 무료(후기 3줄 조건 · 1캐릭터 20턴 기준)입니다.
+      options:
+        - 무료 체험 — 첫 3명 · 1캐릭터 20턴 · 후기 3줄 조건
+        - 1캐릭터 20턴 — ₩6,900
+        - 1캐릭터 50턴 (+20턴 비교) — ₩9,900
+        - 3캐릭터 묶음 — ₩24,900
+    validations:
+      required: true
+
+  - type: dropdown
+    id: log_ready
+    attributes:
+      label: 대화 로그 준비 상태
+      options:
+        - 50턴 이상 내보낼 수 있음
+        - 20턴 정도 있음
+        - 로그는 있지만 내보내는 방법을 모르겠음
+        - 아직 없음
+    validations:
+      required: true
+
+  - type: input
+    id: contact
+    attributes:
+      label: 연락받을 이메일
+      description: 로그 전달 경로 안내와 리포트 회신에만 씁니다.
+      placeholder: name@example.com
+    validations:
+      required: true
+
+  - type: textarea
+    id: concern
+    attributes:
+      label: 가장 걱정되는 점 (선택)
+      description: 예) "20턴 넘으면 반말로 바뀌어요", "설정을 자꾸 물어봐요" — 리포트에서 먼저 볼 부분을 정하는 데 씁니다.
+      placeholder: 20턴 뒤부터 존댓말이 흔들립니다
+
+  - type: checkboxes
+    id: confirm
+    attributes:
+      label: 확인
+      options:
+        - label: 이 이슈는 공개 게시판이며, 대화 로그·프롬프트 전문을 올리지 않겠습니다.
+          required: true
+        - label: 규칙 기반 휴리스틱 도구라 뉘앙스·성격 변화·패러프레이즈 유출은 못 잡는다는 한계를 확인했습니다.
+          required: true
+        - label: (무료 체험 선택 시) 결과를 써 보고 3줄 피드백을 주며, 동의하면 익명 샘플로 쓸 수 있습니다.
+          required: false
