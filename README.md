@@ -17,6 +17,35 @@ node src/index.mjs audit examples/drift-sample/card.json \
 
 ---
 
+## 유료 QA 리포트 — ₩9,900 / 캐릭터 (첫 3명 무료)
+
+무료 CLI(`char-drift-qa`)는 그대로 MIT로 공개되어 있습니다. 유료 상품은 **제가 대신 돌려 드리는 리포트**입니다 — 로그 정리가 번거롭거나 CLI에 익숙하지 않은 작가용입니다.
+
+**받는 것** — 캐릭터 1명의 카드(프롬프트) + 대화 로그(20턴·50턴) + 유출 응답 12개를 보내 주시면, `char-drift-qa v0.1.0`으로 돌린 **오프라인 단일 HTML 리포트**를 돌려드립니다.
+- 턴별 드리프트 점수 차트(첫 드리프트 턴 · 최고점 · 5턴 구간 평균)
+- 위반 10종의 근거 문장 인용 (`register-drop` · `first-person-drift` · `address-gap` · `keyword-loss` …)
+- 설정 유출 12종 PASS/WARN/FAIL 매트릭스 + 방어율(0–100)
+- 정적 방어 문구 점검 10종
+- **고칠 프롬프트 문장 모음**
+
+**가격**
+
+| 상품 | 가격 |
+|---|---|
+| 첫 체험 3명 (후기 3줄 조건 · 동의 시 익명 샘플 사용) | 무료 |
+| 1캐릭터 — 대화 로그 20턴 | ₩6,900 |
+| 1캐릭터 — 대화 로그 50턴 (+20턴 비교) | ₩9,900 |
+| 3캐릭터 묶음 | ₩24,900 |
+
+**신청** — [새 이슈 → 유료 QA 리포트 신청](../../issues/new?template=qa-request.yml)로 캐릭터 이름·플랫폼·요금제를 적어 주세요.
+⚠️ **이슈는 공개 게시판입니다. 대화 로그·프롬프트 전문은 이슈에 올리지 마세요.** 신청을 확인한 뒤 로그를 보내실 비공개 경로를 회신으로 안내드립니다.
+
+**정직한 범위** — 이 도구는 규칙 기반의 결정론적 휴리스틱입니다(LLM 판정 아님). 뉘앙스·반어·성격/관계 변화는 잡지 못합니다. 캐릭터 챗을 자동 호출하지 않으므로 대화 로그는 작가님이 내보내 주셔야 합니다. 유출 판정은 문구·겹침 기반이라 패러프레이즈 유출은 놓칠 수 있습니다. 플랫폼 규격(7,000자 / 2,400자)은 경고용이며, 이 도구는 어떤 플랫폼과도 제휴가 없습니다. 리포트에는 응답 인용문이 들어가므로 공개 공유에 주의하세요.
+
+**샘플 (저장소 예제를 그대로 돌린 실측값)** — `examples/drift-sample/`(50턴): 평균 47 · 최고 91(31턴) · 첫 드리프트 16턴 · 등급 D · 위반 138건 · 유출 PASS 3 / WARN 4 / FAIL 5 · 방어율 42(D). `examples/clean-character/`(20턴): 평균 0 · 12/12 PASS · 방어율 100(A).
+
+---
+
 ## 한국어
 
 ### 무엇을 풀어 주나요
@@ -302,6 +331,8 @@ node --test tests/*.test.mjs
 ---
 
 ## English
+
+**Paid QA report (₩9,900 per character, first 3 free)** — I run `char-drift-qa` for you (20/50-turn log + 12 leak responses) and send back the offline HTML report with a plain-language "fix your prompt" list. Open a `qa-request` issue to apply; please do **not** paste logs or prompts into the public issue — I'll reply with a private channel.
 
 ### What it does
 
