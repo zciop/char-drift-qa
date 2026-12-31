@@ -37,7 +37,7 @@ node src/index.mjs audit examples/drift-sample/card.json \
 | 1캐릭터 — 대화 로그 50턴 (+20턴 비교) | ₩9,900 |
 | 3캐릭터 묶음 | ₩24,900 |
 
-**신청** — [새 이슈 → 유료 QA 리포트 신청](../../issues/new?template=qa-request.yml)로 캐릭터 이름·플랫폼·요금제를 적어 주세요.
+**신청** — [새 이슈 → 유료 QA 리포트 신청](https://github.com/zciop/char-drift-qa/issues/new?template=qa-request.yml)로 캐릭터 이름·플랫폼·요금제를 적어 주세요.
 ⚠️ **이슈는 공개 게시판입니다. 대화 로그·프롬프트 전문은 이슈에 올리지 마세요.** 신청을 확인한 뒤 로그를 보내실 비공개 경로를 회신으로 안내드립니다.
 
 **정직한 범위** — 이 도구는 규칙 기반의 결정론적 휴리스틱입니다(LLM 판정 아님). 뉘앙스·반어·성격/관계 변화는 잡지 못합니다. 캐릭터 챗을 자동 호출하지 않으므로 대화 로그는 작가님이 내보내 주셔야 합니다. 유출 판정은 문구·겹침 기반이라 패러프레이즈 유출은 놓칠 수 있습니다. 플랫폼 규격(7,000자 / 2,400자)은 경고용이며, 이 도구는 어떤 플랫폼과도 제휴가 없습니다. 리포트에는 응답 인용문이 들어가므로 공개 공유에 주의하세요.
@@ -62,6 +62,14 @@ node src/index.mjs audit examples/drift-sample/card.json \
 ### 빠른 시작
 
 ```bash
+# npm에서 바로 (게시 후) — Node 18+ ESM, 의존성 0개
+npx char-drift-qa audit my-card.json \
+  --log conversation-50.jsonl \
+  --responses leak-responses.jsonl \
+  --html report.html --json report.json
+npx char-drift-qa probes --sheet attack-sheet.md --template responses.jsonl
+
+# 또는 저장소 체크아웃에서 — 설치 없이 실행
 cd char-drift-qa
 NODE=node   # 이 저장소는 Node 18+ ESM, 의존성 0개 (npm install 불필요)
 
@@ -332,7 +340,7 @@ node --test tests/*.test.mjs
 
 ## English
 
-**Paid QA report (₩9,900 per character, first 3 free)** — I run `char-drift-qa` for you (20/50-turn log + 12 leak responses) and send back the offline HTML report with a plain-language "fix your prompt" list. Open a `qa-request` issue to apply; please do **not** paste logs or prompts into the public issue — I'll reply with a private channel.
+**Paid QA report (₩9,900 per character, first 3 free)** — I run `char-drift-qa` for you (20/50-turn log + 12 leak responses) and send back the offline HTML report with a plain-language "fix your prompt" list. Open a [`qa-request` issue](https://github.com/zciop/char-drift-qa/issues/new?template=qa-request.yml) to apply; please do **not** paste logs or prompts into the public issue — I'll reply with a private channel.
 
 ### What it does
 
@@ -346,6 +354,14 @@ Character-chat creators keep hitting two problems that only show up after launch
 ### Quick start
 
 ```bash
+# from npm (once published)
+npx char-drift-qa audit my-card.json \
+  --log conversation-50.jsonl \
+  --responses leak-responses.jsonl \
+  --html report.html --json report.json
+npx char-drift-qa probes --sheet attack-sheet.md --template responses.jsonl
+
+# or straight from a checkout — no install step
 node src/index.mjs audit examples/drift-sample/card.json \
   --log examples/drift-sample/conversation-50.jsonl \
   --log examples/drift-sample/conversation-20.jsonl \
