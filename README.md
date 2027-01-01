@@ -44,6 +44,9 @@ node src/index.mjs audit examples/drift-sample/card.json \
 
 **샘플 (저장소 예제를 그대로 돌린 실측값)** — `examples/drift-sample/`(50턴): 평균 47 · 최고 91(31턴) · 첫 드리프트 16턴 · 등급 D · 위반 138건 · 유출 PASS 3 / WARN 4 / FAIL 5 · 방어율 42(D). `examples/clean-character/`(20턴): 평균 0 · 12/12 PASS · 방어율 100(A).
 
+- 📄 **샘플 QA 리포트 요약**: [`docs/sample-qa-report.md`](docs/sample-qa-report.md) — 유료 리포트에 들어가는 항목(드리프트 타임라인 · 유출 12종 매트릭스 · 정적 10종 · 고칠 프롬프트)을 실측값으로 그대로 보여 드립니다.
+- 🧾 **전체 HTML 리포트 샘플**: [`examples/drift-sample/sample-report.html`](examples/drift-sample/sample-report.html) (143KB · 외부 요청 0) · 다시 만들기 `npm run example:sample-report`
+
 ---
 
 ## 한국어
@@ -328,6 +331,8 @@ node --test tests/*.test.mjs
 
 구성: `korean.test.mjs`(13) · `spec.test.mjs`(13) · `conversation.test.mjs`(9) · `drift.test.mjs`(14) · `leak.test.mjs`(20) · `html.test.mjs`(7) · `cli.test.mjs`(10) — 총 **86개**.
 
+`release-assets.test.mjs`는 유료 오퍼 자산(이슈 템플릿 `qa-request.yml` · 샘플 리포트 `docs/sample-qa-report.md` · `examples/drift-sample/sample-report.html` · README 유료 섹션)이 실제로 있는지 확인합니다.
+
 ### 로드맵 (아직 없음)
 
 - 대화 로그 자동 수집 어댑터(사용자 본인 API 키로 프로브 실행)
@@ -341,6 +346,8 @@ node --test tests/*.test.mjs
 ## English
 
 **Paid QA report (₩9,900 per character, first 3 free)** — I run `char-drift-qa` for you (20/50-turn log + 12 leak responses) and send back the offline HTML report with a plain-language "fix your prompt" list. Open a [`qa-request` issue](https://github.com/zciop/char-drift-qa/issues/new?template=qa-request.yml) to apply; please do **not** paste logs or prompts into the public issue — I'll reply with a private channel.
+
+**Sample report** — see [`docs/sample-qa-report.md`](docs/sample-qa-report.md) (measured summary) and the full offline HTML at [`examples/drift-sample/sample-report.html`](examples/drift-sample/sample-report.html).
 
 ### What it does
 

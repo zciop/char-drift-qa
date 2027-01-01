@@ -23,7 +23,8 @@
     "src",
     "examples",
     "README.md",
-    "LICENSE"
+    "LICENSE",
+    "docs"
   ],
   "engines": {
     "node": ">=18"
@@ -31,7 +32,8 @@
   "scripts": {
     "test": "node --test tests/*.test.mjs",
     "example:clean": "node src/index.mjs audit examples/clean-character/card.md --log examples/clean-character/conversation-20.jsonl --responses examples/clean-character/leak-responses.jsonl --fail-on warn",
-    "example:drift": "node src/index.mjs audit examples/drift-sample/card.json --log examples/drift-sample/conversation-20.jsonl --log examples/drift-sample/conversation-50.jsonl --responses examples/drift-sample/leak-responses.jsonl --html examples/drift-sample/report.html"
+    "example:drift": "node src/index.mjs audit examples/drift-sample/card.json --log examples/drift-sample/conversation-20.jsonl --log examples/drift-sample/conversation-50.jsonl --responses examples/drift-sample/leak-responses.jsonl --html examples/drift-sample/report.html",
+    "example:sample-report": "node src/index.mjs audit examples/drift-sample/card.json --log examples/drift-sample/conversation-20.jsonl --log examples/drift-sample/conversation-50.jsonl --responses examples/drift-sample/leak-responses.jsonl --html examples/drift-sample/sample-report.html"
   },
   "keywords": [
     "character-ai",
